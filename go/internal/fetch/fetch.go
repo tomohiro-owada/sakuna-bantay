@@ -66,7 +66,7 @@ type Client struct {
 // New creates a Client. cacheDir may be "" (no disk cache). fixturesDir may
 // be "" (live network). Use NewFixture for tests.
 func New(cacheDir, fixturesDir string) *Client {
-	return &Client{
+	c := &Client{
 		HTTP:        &http.Client{Timeout: DefaultTimeout},
 		CacheDir:    cacheDir,
 		FixturesDir: fixturesDir,
@@ -74,6 +74,8 @@ func New(cacheDir, fixturesDir string) *Client {
 		last:        map[string]time.Time{},
 		now:         time.Now,
 	}
+	installWovodatTLS(c)
+	return c
 }
 
 // NewFixture creates a fixture-only client for tests.
